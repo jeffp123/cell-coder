@@ -133,6 +133,34 @@ function renderCell(value, target) {
   } else {
     bar.style.backgroundColor = '#60a5fa';
   }
+
+  renderProteinCircles(value);
+}
+
+function renderProteinCircles(count) {
+  const container = document.getElementById('protein-circles');
+  container.innerHTML = '';
+
+  if (count === 0) return;
+
+  const radius = 55;
+  const angleStep = (Math.PI * 2) / Math.max(count, 1);
+
+  for (let i = 0; i < count; i++) {
+    const circle = document.createElement('div');
+    circle.className = 'protein-circle';
+
+    const angle = angleStep * i - Math.PI / 2;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    circle.style.left = `calc(50% + ${x}px)`;
+    circle.style.top = `calc(50% + ${y}px)`;
+    circle.style.transform = 'translate(-50%, -50%)';
+    circle.style.animationDelay = `${i * 0.05}s`;
+
+    container.appendChild(circle);
+  }
 }
 
 function highlightStep(stepIndex) {

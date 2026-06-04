@@ -205,11 +205,13 @@ html, body {
 
 .cell-visual {
   flex-shrink: 0;
-  width: 120px;
-  height: 120px;
+  width: 160px;
+  height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: visible;
 }
 
 .cell-blob {
@@ -219,6 +221,31 @@ html, body {
   border-radius: 50% 45% 52% 48% / 45% 50% 45% 55%;
   animation: float 3s ease-in-out infinite;
   box-shadow: 0 0 30px rgba(96, 165, 250, 0.5);
+  position: relative;
+  z-index: 2;
+}
+
+.protein-circles {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.protein-circle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fbbf24;
+  border: 2px solid #f59e0b;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+  animation: pulse 0.3s ease-out;
+  z-index: 1;
 }
 
 .cell-blob::before {
@@ -243,6 +270,20 @@ html, body {
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @keyframes burst {
