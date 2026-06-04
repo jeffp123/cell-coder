@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧬 Cell Coder</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1>🧬 Cell Coder</h1>
+      </div>
+      <div class="header-right">
+        <div class="scorecard">
+          <span class="score-item">Puzzle: <strong id="puzzle-number">1</strong></span>
+          <span class="score-item">Solved: <strong id="solved-count">0</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Goal Display -->
+    <section class="goal-section">
+      <div id="goal" class="goal-text">
+        Start at 0. Reach exactly 10. Never go over 13.
+      </div>
+    </section>
+
+    <!-- Main Game Area -->
+    <div class="game-area">
+      <!-- Toolbox -->
+      <section class="toolbox-section">
+        <h2>🧰 Toolbox</h2>
+        <div id="toolbox" class="toolbox">
+          <!-- Blocks will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Sequence -->
+      <section class="sequence-section">
+        <h2>🎬 Your Program</h2>
+        <div id="sequence" class="sequence">
+          <!-- Slots will be rendered here -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Cell Display -->
+    <section class="cell-section">
+      <h2>🔬 Cell Display</h2>
+      <div id="cell-display" class="cell-display">
+        <div class="cell-visual">
+          <div class="cell-blob"></div>
+        </div>
+        <div class="cell-info">
+          <div class="protein-row">
+            <span>Proteins:</span>
+            <span id="protein-counter" class="protein-counter">0</span>
+            <span class="limit-text">Limit: <span id="protein-limit" class="protein-limit">14</span></span>
+          </div>
+          <div class="protein-bar-container">
+            <div id="protein-bar" class="protein-bar"></div>
+          </div>
+        </div>
+      </div>
+      <div id="message" class="message" style="display: none;"></div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls-section">
+      <button id="run-button" class="button button-primary">▶ Run</button>
+      <button id="clear-button" class="button button-secondary">🔄 Clear</button>
+    </section>
+  </div>
+</body>
+</html>
