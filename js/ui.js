@@ -143,7 +143,7 @@ function renderProteinCircles(count) {
 
   if (count === 0) return;
 
-  const radius = 55;
+  const radius = 70;
   const angleStep = (Math.PI * 2) / Math.max(count, 1);
 
   for (let i = 0; i < count; i++) {

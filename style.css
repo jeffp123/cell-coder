@@ -205,8 +205,8 @@ html, body {
 
 .cell-visual {
   flex-shrink: 0;
-  width: 160px;
-  height: 160px;
+  width: 200px;
+  height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -227,8 +227,8 @@ html, body {
 
 .protein-circles {
   position: absolute;
-  width: 160px;
-  height: 160px;
+  width: 200px;
+  height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -238,14 +238,14 @@ html, body {
 
 .protein-circle {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
   background: #fbbf24;
-  border: 2px solid #f59e0b;
+  border: 3px solid #f59e0b;
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
-  animation: pulse 0.3s ease-out;
-  z-index: 1;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.8), inset 0 0 4px rgba(255, 255, 255, 0.3);
+  animation: pulse 0.4s ease-out;
+  z-index: 3;
 }
 
 .cell-blob::before {
