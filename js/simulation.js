@@ -14,11 +14,6 @@ async function runSimulation(sequence, puzzle, callbacks) {
     const operation = sequence[i];
     const newValue = applyOperation(value, operation);
 
-    if (newValue > puzzle.limit) {
-      onFailure(`Too many! Your cell broke at step ${i + 1}. (Had ${value}, adding would make ${newValue}, but limit is ${puzzle.limit})`);
-      return;
-    }
-
     if (newValue < 0) {
       onFailure('Proteins can\'t go below zero!');
       return;

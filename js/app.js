@@ -23,7 +23,7 @@ function initializePuzzle() {
   clearMessage();
   renderGoal(state.puzzle);
   renderSequence(state.sequence, state.puzzle.maxSteps, handleSlotClick);
-  renderCell(state.puzzle.start, state.puzzle.limit);
+  renderCell(state.puzzle.start, state.puzzle.target);
   updateScorecard(state.puzzleNumber, state.solved);
   setControlsDisabled(false);
 }
@@ -59,7 +59,7 @@ async function handleRun() {
       highlightStep(stepIndex);
     },
     onStepComplete: (stepIndex, newValue) => {
-      renderCell(newValue, state.puzzle.limit);
+      renderCell(newValue, state.puzzle.target);
     },
     onSuccess: (finalValue) => {
       clearHighlight();
@@ -82,7 +82,7 @@ async function handleRun() {
         state.phase = 'building';
         state.sequence = [];
         renderSequence(state.sequence, state.puzzle.maxSteps, handleSlotClick);
-        renderCell(state.puzzle.start, state.puzzle.limit);
+        renderCell(state.puzzle.start, state.puzzle.target);
         setControlsDisabled(false);
       }, 1000);
     }

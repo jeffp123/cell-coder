@@ -8,7 +8,7 @@ const BLOCK_INFO = {
 
 function renderGoal(puzzle) {
   const goal = document.getElementById('goal');
-  goal.textContent = `Start at ${puzzle.start}. Reach exactly ${puzzle.target}. Never go over ${puzzle.limit}.`;
+  goal.textContent = `Make exactly ${puzzle.target} proteins. Start at ${puzzle.start}.`;
 }
 
 function renderToolbox(onBlockClick) {
@@ -118,20 +118,20 @@ function setupDragDrop(slot, index, currentLength, onSlotClick) {
   });
 }
 
-function renderCell(value, limit) {
+function renderCell(value, target) {
   const counter = document.getElementById('protein-counter');
   counter.textContent = value;
 
   const bar = document.getElementById('protein-bar');
-  const percentage = Math.min((value / limit) * 100, 100);
+  const percentage = Math.min((value / (target * 1.5)) * 100, 100);
   bar.style.width = percentage + '%';
 
-  if (percentage > 85) {
-    bar.style.backgroundColor = '#ef4444';
-  } else if (percentage > 60) {
-    bar.style.backgroundColor = '#eab308';
-  } else {
+  if (value === target) {
     bar.style.backgroundColor = '#4ade80';
+  } else if (value > target) {
+    bar.style.backgroundColor = '#ef4444';
+  } else {
+    bar.style.backgroundColor = '#60a5fa';
   }
 }
 
