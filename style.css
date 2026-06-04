@@ -219,7 +219,7 @@ html, body {
   height: 100px;
   background: radial-gradient(circle at 30% 30%, #60a5fa, #3b82f6);
   border-radius: 50% 45% 52% 48% / 45% 50% 45% 55%;
-  animation: float 3s ease-in-out infinite;
+  animation: float 3s ease-in-out infinite, warp 4s ease-in-out infinite;
   box-shadow: 0 0 30px rgba(96, 165, 250, 0.5);
   position: relative;
   z-index: 2;
@@ -244,20 +244,10 @@ html, body {
   border: 3px solid #f59e0b;
   border-radius: 50%;
   box-shadow: 0 0 12px rgba(251, 191, 36, 0.8), inset 0 0 4px rgba(255, 255, 255, 0.3);
-  animation: pulse 0.4s ease-out;
-  z-index: 3;
+  animation: pulse 0.4s ease-out, orbit 6s ease-in-out infinite;
+  z-index: 10;
 }
 
-.cell-blob::before {
-  content: '';
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  margin-left: -30px;
-  margin-top: -30px;
-}
 
 .cell-display.success-burst .cell-blob {
   animation: burst 0.6s ease-out;
@@ -284,6 +274,20 @@ html, body {
     transform: scale(1);
     opacity: 1;
   }
+}
+
+@keyframes orbit {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(4px, -3px); }
+  50% { transform: translate(-2px, 4px); }
+  75% { transform: translate(-3px, -2px); }
+}
+
+@keyframes warp {
+  0%, 100% { border-radius: 50% 45% 52% 48% / 45% 50% 45% 55%; }
+  25% { border-radius: 55% 40% 50% 45% / 45% 45% 50% 55%; }
+  50% { border-radius: 45% 50% 48% 52% / 50% 45% 55% 45%; }
+  75% { border-radius: 48% 52% 45% 50% / 55% 50% 45% 50%; }
 }
 
 @keyframes burst {
